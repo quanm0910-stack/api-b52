@@ -12,49 +12,48 @@ const TARGET_API = "http://tools.c17tools.com/?api_proxy=1&page=sexy_baccarat_pr
 app.get('/api/dudoan', async (req, res) => {
     try {
         const response = await fetch(TARGET_API, {
+            method: 'GET',
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-            }
+                'Host': 'tools.c17tools.com',
+                'Connection': 'keep-alive',
+                'Pragma': 'no-cache',
+                'Cache-Control': 'no-cache',
+                'Upgrade-Insecure-Requests': '1',
+                'User-Agent': 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+                'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7',
+                'Referer': 'http://tools.c17tools.com/',
+                'Origin': 'http://tools.c17tools.com'
+                // Nếu API yêu cầu Cookie xác thực, bạn sẽ phải thêm dòng 'Cookie': '...' vào đây
+            },
+            timeout: 15000 
         });
         
-        if (!response.ok) throw new Error("Lỗi API gốc");
+        if (!response.ok) {
+            throw new Error("Máy chủ gốc từ chối (Mã: " + response.status + ")");
+        }
         
-        const rawJson = await response.json();
-        const rawData = rawJson.data || [];
+        // Nhận dữ liệu dạng text (phòng trường hợp nó trả về HTML thay vì JSON)
+        const textData = await response.text();
         
-        // MAP DỮ LIỆU SANG CHUẨN JSON BẠN YÊU CẦU
-        const mappedData = rawData.map(item => {
-            return {
-                table: item.table_name || item.table_id,
-                result: item.lich_su_gan_nhat || "",
-                shoeId: item.table_id || "0",
-                round: String(item.phien_hien_tai || 0),
-                history_length: (item.lich_su_gan_nhat || "").length,
-                du_doan: item.du_doan || "", 
-                confidence: item.ty_le_tin_cay || 0,
-                probB: item.diem_so?.banker ? item.diem_so.banker * 100 : 50,
-                probP: item.diem_so?.player ? item.diem_so.player * 100 : 50
-            };
-        });
+        // Thử parse sang JSON
+        let jsonData;
+        try {
+            jsonData = JSON.parse(textData);
+        } catch (e) {
+            return res.status(500).json({ 
+                error: "Dữ liệu trả về không phải JSON", 
+                html: textData.substring(0, 200) // In ra 200 ký tự đầu để xem nó trả về cái gì
+            });
+        }
 
-        res.json({
-            success: true,
-            source: "fresh",
-            count: mappedData.length,
-            data: mappedData
-        });
-        
+        res.json(jsonData); 
     } catch (error) {
-        console.error("Lỗi Proxy:", error);
-        res.status(500).json({ error: "Không thể lấy dữ liệu", detail: error.message });
+        console.error("Lỗi Proxy:", error.message);
+        res.status(500).json({ error: "Bị chặn (401)", detail: error.message });
     }
 });
 
-// Chỉ trả về chữ để test
-app.get('/', (req, res) => {
-    res.send('API Proxy BCR đang chạy hoàn hảo!');
-});
-
 app.listen(PORT, () => {
-    console.log('Server chạy tại port ' + PORT);
+    console.log(`Server chạy tại port ${PORT}`);
 });
