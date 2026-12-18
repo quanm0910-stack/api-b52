@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-BCR Baccarat Predictor API — Render Ready
+BCR Baccarat Predictor API — Render Ready (Neo Brutalism Floating UI)
 """
 
 import os
@@ -295,216 +295,659 @@ HOME_HTML = r"""<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="google" content="notranslate">
-<meta name="theme-color" content="#0b0b0e">
-<title>BCR • Baccarat Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Tool BCR Menu Nổi VIP - Neo Brutalism</title>
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#0b0b0e; --panel:#131318; --panel2:#1a1a21; --panel3:#22222b;
-  --line:#292934; --gold:#ebd094; --gold-strong:#e6b85c;
-  --green:#34c77b; --red:#ef5350;
-  --banker:#d9534f; --banker-bg:rgba(217,83,79,.16); --banker-bd:rgba(217,83,79,.42);
-  --player:#3b82f6; --player-bg:rgba(59,130,246,.16); --player-bd:rgba(59,130,246,.42);
-  --tie:#22c55e; --tie-bg:rgba(34,197,94,.16);
-  --muted:#8d8d9c; --text:#f2f2f6;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#221f19 0%,#101015 35%,var(--bg) 72%);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);padding:16px 12px 42px;}
-button,input,select{font:inherit}
-.wrap{width:min(760px,100%);margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:11px}
-.mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f3d078,#b47b2e);color:#17120a;font-size:22px;font-weight:900;box-shadow:0 8px 24px rgba(217,169,75,.25);}
-.brand h1{font-size:clamp(17px,4vw,22px);margin:0;letter-spacing:.06em;font-weight:900;color:var(--text)}
-.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.status{display:flex;align-items:center;gap:7px;border:1px solid #285744;background:#10251f;color:#80e2b7;padding:8px 12px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;}
-.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
-.hero{border:1px solid #353129;border-radius:20px;padding:20px 18px;background:linear-gradient(130deg,#1a1815,#121217);box-shadow:0 16px 48px rgba(0,0,0,.45);position:relative;overflow:hidden;}
-.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-65px;top:-95px;background:rgba(235,208,148,.14);filter:blur(8px);}
-.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.hero h2{font-size:clamp(21px,4.8vw,29px);margin:8px 0 6px;line-height:1.18}
-.hero p{color:var(--muted);margin:0;max-width:580px;line-height:1.55;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
-.stat{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:13px 12px;min-width:0;}
-.stat small{display:block;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.stat strong{display:block;margin-top:6px;font-size:clamp(18px,4vw,23px);color:var(--gold);font-variant-numeric:tabular-nums}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 11px}
-.section-head h3{font-size:14px;margin:0;letter-spacing:.04em;font-weight:800;text-transform:uppercase}
-.section-head span{color:var(--muted);font-size:11px}
-.hand-tracker{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:20px;}
-.table-picker{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.table-picker select{flex:1;min-width:170px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px;font-weight:700;outline:none;}
-.table-picker select:focus{border-color:var(--gold)}
-.mini-btn{background:var(--panel2);border:1px solid var(--line);color:var(--gold);border-radius:11px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
-.mini-btn:active{transform:scale(.97)}
-.recent-strip{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:11px}
-.recent-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
-.recent-lbl{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.beads{display:flex;align-items:center;gap:4px;overflow-x:auto}
-.beads::-webkit-scrollbar{display:none}
-.bead{width:20px;height:20px;border-radius:50%;flex:0 0 20px;display:grid;place-items:center;font-size:9.5px;font-weight:800;border:1.5px solid transparent;}
-.bead.B{background:#2d1618;border-color:#7d3338;color:#f3a6a8}
-.bead.P{background:#152033;border-color:#2f538a;color:#9cc2ff}
-.bead.T{background:#14291d;border-color:#2e6f48;color:#8ee6b0}
-.bead.last{box-shadow:0 0 0 2px var(--gold)}
-.signal-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.05);}
-.signal-txt{font-size:13px;font-weight:700;color:var(--text)}
-.signal-txt span{color:var(--gold)}
-.sub-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;}
-.sub-tab{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:10px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
-.sub-tab.active{background:var(--panel3);border-color:#444454;color:var(--text)}
-.hist-box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px}
-.hist-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.hist-head h4{margin:0;font-size:15px;font-weight:800}
-.tbl-chip{background:var(--panel3);border:1px solid var(--line);padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--text);}
-.acc-card{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;}
-.ring-wrap{position:relative;width:50px;height:50px;flex:0 0 50px}
-.ring-wrap svg{width:50px;height:50px;transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:#2c2c37;stroke-width:5.5}
-.ring-fg{fill:none;stroke:var(--gold);stroke-width:5.5;stroke-linecap:round;transition:stroke-dashoffset .35s}
-.ring-pct{position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--gold)}
-.acc-info small{display:block;font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
-.acc-info strong{font-size:22px;font-weight:900;color:var(--gold)}
-.metric-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
-.m-box{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 13px}
-.m-box small{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
-.m-box strong{font-size:16.5px;font-weight:800;color:var(--text)}
-.t-head{display:grid;grid-template-columns:1fr 1.15fr 1.15fr .7fr;padding:7px 4px;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;}
-.t-head div:nth-child(2),.t-head div:nth-child(3){text-align:center}
-.t-head div:last-child{text-align:right}
-.t-list{max-height:360px;overflow-y:auto}
-.t-row{display:grid;grid-template-columns:1fr 1.15fr 1.15fr .7fr;align-items:center;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.04);}
-.t-row:last-child{border-bottom:none}
-.van-t{font-size:13px;font-weight:800}
-.van-s{font-size:10.5px;color:var(--muted);margin-top:2px}
-.p-cell{display:flex;justify-content:center}
-.side-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:700;min-width:84px;justify-content:center;}
-.side-pill.B{background:var(--banker-bg);border:1px solid var(--banker-bd);color:#f3a3a0}
-.side-pill.P{background:var(--player-bg);border:1px solid var(--player-bd);color:#93c5fd}
-.side-pill.T{background:var(--tie-bg);border:1px solid rgba(34,197,94,.4);color:#86efac}
-.s-dot{width:12px;height:12px;border-radius:50%;display:grid;place-items:center;font-size:7.5px;font-weight:900;color:#fff}
-.side-pill.B .s-dot{background:var(--banker)}
-.side-pill.P .s-dot{background:var(--player)}
-.side-pill.T .s-dot{background:var(--tie)}
-.c-cell{display:flex;justify-content:flex-end}
-.chk{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
-.chk.win{background:var(--green)}
-.chk.lose{background:var(--red)}
-.chk.tie{background:#4b5563;font-size:10px}
-.road-wrap{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px;overflow-x:auto}
-.road-grid{display:grid;grid-template-rows:repeat(6,28px);grid-auto-flow:column;grid-auto-columns:28px;gap:4px;min-width:max-content}
-.r-cell{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;border:1.5px solid transparent}
-.r-cell.B{background:#34181a;border-color:#9b3b41;color:#ff9e9e}
-.r-cell.P{background:#16253d;border-color:#3867ad;color:#9ec5ff}
-.r-cell.T{background:#163021;border-color:#328253;color:#8ef0b5}
-.r-cell.empty{background:#181820;border-color:#24242e}
-.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(max-width:600px){.actions{grid-template-columns:1fr}}
-.action{display:grid;grid-template-columns:38px 1fr;column-gap:11px;align-items:center;padding:14px;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);cursor:pointer;transition:.18s;}
-.action:hover{border-color:var(--gold);background:var(--panel2)}
-.action .ico{grid-row:span 2;font-size:23px;text-align:center}
-.action b{display:block;font-size:14px;margin-bottom:3px}
-.action small{color:var(--muted);font-size:11.5px}
-.lookup{display:flex;gap:8px;flex-wrap:wrap}
-.lookup input{flex:1 1 100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);outline:none;font-size:13.5px;}
-.lookup input:focus{border-color:var(--gold)}
-.primary{flex:1;min-height:43px;border:0;border-radius:12px;padding:0 16px;background:linear-gradient(120deg,var(--gold),var(--gold-strong));color:#17120a;font-weight:900;font-size:13.5px;cursor:pointer;}
-.result{display:none;margin-top:14px;border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:15px}
-.result.show{display:block}
-.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
-.result-head b{color:var(--gold);font-size:14px}
-.result pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;background:#0d0d11;border:1px solid var(--line);border-radius:11px;padding:11px;color:#cbd5e1;font:11.5px/1.55 ui-monospace,monospace;}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
-.pill{border:1px solid var(--line);padding:5px 9px;border-radius:8px;background:var(--panel2);color:var(--muted);font-size:10.5px;font-weight:700}
-.close{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px}
-.note{margin-top:24px;text-align:center;color:#748197;font-size:11px;line-height:1.6}
-.hidden{display:none!important}
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=VT323&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #F0F0F0;
+  }
+
+  #game-frame {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    display: block;
+  }
+
+  #bot-cluster {
+    position: fixed;
+    top: 72px;
+    left: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    z-index: 9999;
+    cursor: grab;
+    transform-origin: top left;
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+  }
+
+  #bot-cluster:active { cursor: grabbing; }
+
+  .robot-stage {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .robot-avatar {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    animation: botFloat 1.5s steps(2, end) infinite;
+  }
+
+  @keyframes botFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+
+  .thought-trail {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: -4px;
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+
+  .t-bubble {
+    background: #000;
+    border: 2px solid #000;
+    border-radius: 0;
+  }
+
+  .t-b1 { width: 8px; height: 8px; animation: bubblePulse 1s steps(2, end) infinite 0s; }
+  .t-b2 { width: 12px; height: 12px; animation: bubblePulse 1s steps(2, end) infinite 0.2s; }
+  .t-b3 { width: 16px; height: 16px; animation: bubblePulse 1s steps(2, end) infinite 0.4s; }
+
+  @keyframes bubblePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(0.6); }
+  }
+
+  #bot-panel {
+    position: relative;
+    width: 250px;
+    background: #FFFFFF;
+    border: 3px solid #000;
+    border-radius: 0;
+    box-shadow: 6px 6px 0 #000;
+    color: #000;
+    padding: 12px;
+  }
+
+  .zoom-controls {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    display: flex;
+    gap: 4px;
+    z-index: 10;
+  }
+
+  .zoom-btn {
+    width: 26px;
+    height: 26px;
+    background: #FFFF00;
+    border: 2px solid #000;
+    border-radius: 0;
+    color: #000;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #000;
+    padding: 0;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .zoom-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #000; }
+  .zoom-btn:disabled { background: #DDD; color: #888; cursor: not-allowed; box-shadow: 2px 2px 0 #888; }
+
+  .zoom-indicator {
+    position: absolute;
+    bottom: -20px;
+    right: 0;
+    font-size: 9px;
+    font-weight: 900;
+    color: #000;
+    background: #00FF00;
+    border: 2px solid #000;
+    padding: 1px 5px;
+    box-shadow: 2px 2px 0 #000;
+    display: none;
+  }
+
+  .zoom-indicator.show { display: block; }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 3px solid #000;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #000;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .vip-badge {
+    font-size: 10px;
+    font-weight: 900;
+    color: #000;
+    background: #00FF00;
+    border: 2px solid #000;
+    padding: 2px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  .vip-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #000;
+    border-radius: 50%;
+    animation: pulse 1s steps(2, end) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    font-size: 12px;
+    gap: 6px;
+    border-bottom: 1px dashed #000;
+  }
+
+  .info-label { color: #000; font-weight: 800; text-transform: uppercase; }
+  .info-value { font-weight: 900; font-size: 13px; color: #000; }
+
+  .table-btn {
+    background: #FFFF00;
+    color: #000;
+    border: 2px solid #000;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #000;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    max-width: 155px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .table-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #000; }
+
+  .pred-box {
+    margin-top: 8px;
+    background: #FF00FF;
+    border: 2px solid #000;
+    padding: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 3px 3px 0 #000;
+  }
+
+  .res-banker, .res-player, .res-wait {
+    padding: 4px 8px;
+    border: 2px solid #000;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #000;
+  }
+
+  .res-banker { background: #FF5555; box-shadow: 2px 2px 0 #000; }
+  .res-player { background: #55AAFF; box-shadow: 2px 2px 0 #000; }
+  .res-wait { background: #FFFF00; box-shadow: 2px 2px 0 #000; }
+
+  .seq-mini {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 3px solid #000;
+    display: flex;
+    justify-content: space-between;
+    gap: 2px;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .bead {
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+    font-weight: 900;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 2px solid #000;
+    color: #000;
+  }
+
+  .bead-B { background: #FF5555; }
+  .bead-P { background: #55AAFF; }
+  .bead-T { background: #00FF00; }
+
+  .table-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10002;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .table-modal-overlay.active { display: flex; }
+
+  .table-modal-box {
+    width: 100%;
+    max-width: 380px;
+    background: #2c2c2e;
+    border: 3px solid #000;
+    box-shadow: 8px 8px 0 #000;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    overflow: hidden;
+  }
+
+  .table-modal-header {
+    padding: 16px;
+    background: #2c2c2e;
+    color: #FFF;
+    font-size: 16px;
+    font-weight: 900;
+    border-bottom: 2px solid #1c1c1e;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .table-list-scroll { overflow-y: auto; padding: 8px 0; }
+
+  .table-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #3a3a3c;
+    color: #FFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .table-item:last-child { border-bottom: none; }
+  .table-item:active { background: #3a3a3c; }
+  .table-item-left { display: flex; align-items: center; gap: 8px; }
+
+  .radio-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #8e8e93;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .table-item.active .radio-circle { border-color: #0A84FF; }
+  .table-item.active .radio-circle::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #0A84FF;
+    border-radius: 50%;
+  }
+
+  #menu-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    height: 40px;
+    padding: 0 16px;
+    background: #FFFF00;
+    border: 3px solid #000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    z-index: 10000;
+    box-shadow: 4px 4px 0 #000;
+    text-transform: uppercase;
+  }
+
+  #menu-btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #000; }
+
+  #menu-dropdown {
+    position: fixed;
+    top: 62px;
+    right: 16px;
+    width: 180px;
+    background: #FFFFFF;
+    border: 3px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  #menu-dropdown.show { display: flex; }
+
+  .menu-item {
+    padding: 12px 14px;
+    color: #000;
+    font-size: 13px;
+    font-weight: 800;
+    border-bottom: 2px solid #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+  }
+
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item:hover, .menu-item:active { background: #00FF00; }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 10001;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 450px;
+    background: #FFFFFF;
+    border: 4px solid #000;
+    padding: 16px;
+    color: #000;
+    box-shadow: 8px 8px 0 #FF00FF;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 8px;
+  }
+
+  .tbl-chip {
+    background: #000;
+    border: 2px solid #000;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #FFFF00;
+  }
+
+  .close-btn { cursor: pointer; font-size: 20px; color: #000; padding: 0 4px; font-weight: 900; }
+  .close-btn:hover { color: #FF00FF; }
+
+  .t-head {
+    display: grid;
+    grid-template-columns: 1.15fr 1.1fr 1.1fr 0.65fr;
+    padding: 8px 4px;
+    border-bottom: 3px solid #000;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .t-head div:nth-child(2), .t-head div:nth-child(3) { text-align: center; }
+  .t-head div:last-child { text-align: right; }
+
+  .t-list { max-height: 430px; overflow-y: auto; background: #F0F0F0; }
+
+  .t-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1.1fr 1.1fr 0.65fr;
+    align-items: center;
+    padding: 10px 4px;
+    border-bottom: 2px solid #000;
+    background: #FFF;
+  }
+
+  .t-row:last-child { border-bottom: none; }
+  .van-t { font-size: 13px; font-weight: 900; }
+  .van-s { font-size: 11px; font-weight: 700; margin-top: 2px; color: #555; }
+  .p-cell { display: flex; justify-content: center; }
+
+  .side-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border: 2px solid #000;
+    font-size: 11px;
+    font-weight: 800;
+    min-width: 80px;
+    justify-content: center;
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  .side-pill.B { background: #FF5555; color: #000; }
+  .side-pill.P { background: #55AAFF; color: #000; }
+  .side-pill.T { background: #00FF00; color: #000; }
+  .side-pill.WAIT { background: #DDD; color: #000; }
+
+  .s-dot {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #000;
+    display: grid;
+    place-items: center;
+    font-size: 8px;
+    font-weight: 900;
+    background: #FFF;
+  }
+
+  .c-cell { display: flex; justify-content: flex-end; }
+
+  .chk {
+    width: 26px;
+    height: 26px;
+    border: 2px solid #000;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #000;
+    box-shadow: 2px 2px 0 #000;
+  }
+
+  .chk.win { background: #00FF00; }
+  .chk.lose { background: #FF5555; }
+  .chk.tie { background: #FFFF00; font-size: 10px; }
+  .chk.wait { background: #FFF; color: #000; font-size: 12px; }
+
+  .link-input {
+    width: 100%;
+    padding: 12px;
+    border: 3px solid #000;
+    background: #F0F0F0;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    outline: none;
+  }
+
+  .link-input:focus { background: #FFFF00; }
+
+  .btn-save {
+    width: 100%;
+    padding: 12px;
+    background: #00FF00;
+    color: #000;
+    font-weight: 900;
+    font-size: 14px;
+    text-transform: uppercase;
+    border: 3px solid #000;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .btn-save:active { transform: translate(4px, 4px); box-shadow: 0 0 0 #000; }
+
+  #toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FFFF00;
+    border: 3px solid #000;
+    color: #000;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 900;
+    z-index: 10005;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    box-shadow: 4px 4px 0 #000;
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <div class="mark">♠</div>
-      <div>
-        <h1>BCR INTELLIGENCE</h1>
-        <p>Baccarat analysis dashboard</p>
-      </div>
+
+  <iframe id="game-frame" src="about:blank"></iframe>
+
+  <div id="bot-cluster">
+    <div class="robot-stage">
+      <img class="robot-avatar" src="https://i.ibb.co/VpzXC22c/robot-nen-trong-suot.gif" alt="Robot Dự Đoán">
     </div>
-    <div class="status"><i class="dot" id="dot"></i><span id="healthText">Đang kết nối</span></div>
-  </header>
 
-  <section class="hero">
-    <div class="eyebrow">SMART ANALYTICS • BACCARAT</div>
-    <h2>Phân tích bàn chơi<br>trong một giao diện.</h2>
-    <p>Theo dõi dữ liệu Banker / Player, xem dự đoán và kiểm tra thống kê từng tay của các bàn ngay trên dashboard.</p>
-  </section>
+    <div class="thought-trail" aria-hidden="true">
+      <span class="t-bubble t-b1"></span>
+      <span class="t-bubble t-b2"></span>
+      <span class="t-bubble t-b3"></span>
+    </div>
 
-  <section class="stats">
-    <div class="stat"><small>⏱ Thời gian hoạt động</small><strong id="uptime">—</strong></div>
-    <div class="stat"><small>🎰 Tổng số bàn</small><strong id="tables">—</strong></div>
-    <div class="stat"><small>💾 Bộ nhớ đệm</small><strong id="cache">—</strong></div>
-  </section>
+    <div id="bot-panel">
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoom-out-btn" title="Thu nhỏ menu">−</button>
+        <button class="zoom-btn" id="zoom-in-btn" title="Phóng to menu">+</button>
+      </div>
+      <div class="zoom-indicator" id="zoom-indicator">100%</div>
 
-  <div class="section-head">
-    <h3>📋 THỐNG KÊ TỪNG TAY THEO BÀN</h3>
-    <span>Đối chiếu từng ván</span>
+      <div class="panel-header">
+        <span class="panel-title">BCR ANALYZER</span>
+        <span class="vip-badge"><span class="vip-dot"></span>VIP</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Bàn</span>
+        <button class="table-btn" id="current-table-btn" onclick="openTableModal()">Đang tải...</button>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Ván / Cầu</span>
+        <span class="info-value" id="van-val">#---</span>
+      </div>
+
+      <div class="info-row">
+        <span class="info-label">Tỉ lệ</span>
+        <span class="info-value" id="prob-val">—</span>
+      </div>
+
+      <div class="pred-box">
+        <span class="info-label">Dự Đoán</span>
+        <span class="info-value res-wait" id="dudoan-val">Đang tải...</span>
+      </div>
+
+      <div class="seq-mini" id="seq-mini"></div>
+    </div>
   </div>
-  <section class="hand-tracker">
-    <div class="table-picker">
-      <select id="tableSelect" onchange="onSelectTable(this.value)">
-        <option value="">Đang tải danh sách bàn...</option>
-      </select>
-      <button class="mini-btn" onclick="refreshAll(true)">↻ Làm mới</button>
+
+  <div id="menu-btn" title="Menu chức năng">Joyboy</div>
+
+  <div id="menu-dropdown">
+    <div class="menu-item" onclick="openHistory()">📜 Lịch Sử</div>
+    <div class="menu-item" onclick="resetHistory()">🔄 Reset Lịch Sử</div>
+    <div class="menu-item" onclick="openChangeLink()">🔗 Đổi Link</div>
+  </div>
+
+  <div class="table-modal-overlay" id="table-modal">
+    <div class="table-modal-box">
+      <div class="table-modal-header">
+        <span>Chọn Bàn</span>
+        <span class="close-btn" onclick="closeModals()" style="color:#FFF;">✕</span>
+      </div>
+      <div class="table-list-scroll" id="table-list-container"></div>
     </div>
+  </div>
 
-    <div class="recent-strip">
-      <div class="recent-row-top">
-        <span class="recent-lbl">14 VÁN GẦN</span>
-        <div class="beads" id="recentBeads"></div>
-      </div>
-      <div class="signal-line">
-        <div class="signal-txt" id="signalText">Đang phân tích cầu...</div>
-        <span class="side-pill B" id="nextBadge">—</span>
-      </div>
-    </div>
-
-    <div class="sub-tabs">
-      <button class="sub-tab" id="btnTabCau" onclick="switchSubTab('cau')">⊞ Bảng cầu</button>
-      <button class="sub-tab active" id="btnTabHist" onclick="switchSubTab('hist')">🕒 Lịch sử</button>
-    </div>
-
-    <div class="hist-box" id="boxHist">
-      <div class="hist-head">
-        <h4>Lịch sử dự đoán</h4>
-        <span class="tbl-chip" id="chipHist">—</span>
-      </div>
-
-      <div class="acc-card">
-        <div class="ring-wrap">
-          <svg viewBox="0 0 60 60">
-            <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
-            <circle class="ring-fg" id="accRing" cx="30" cy="30" r="24"
-                    stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
-          </svg>
-          <div class="ring-pct" id="accPct">0%</div>
-        </div>
-        <div class="acc-info">
-          <small>DỰ ĐOÁN ĐÚNG</small>
-          <strong id="accFrac">0/0</strong>
-        </div>
-      </div>
-
-      <div class="metric-2">
-        <div class="m-box">
-          <small>MỐC BANKER</small>
-          <strong id="bankerStat">0/0</strong>
-        </div>
-        <div class="m-box">
-          <small>CHUỖI ĐÚNG DÀI NHẤT</small>
-          <strong id="streakStat">0 ván</strong>
+  <div class="modal-overlay" id="history-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Lịch sử dự đoán</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="tbl-chip" id="chip-table">—</span>
+          <span class="close-btn" onclick="closeModals()">✕</span>
         </div>
       </div>
 
@@ -514,312 +957,551 @@ button,input,select{font:inherit}
         <div>KẾT QUẢ</div>
         <div>ĐỐI CHIẾU</div>
       </div>
-      <div class="t-list" id="handsList">
-        <div style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px">Đang tải dữ liệu từng tay...</div>
+
+      <div class="t-list" id="history-list">
+        <div style="text-align:center; color:#000; font-size:13px; font-weight:800; padding:12px 0;">Chưa có dữ liệu</div>
       </div>
     </div>
-
-    <div class="hist-box hidden" id="boxCau">
-      <div class="hist-head">
-        <h4>Bảng cầu chi tiết</h4>
-        <span class="tbl-chip" id="chipCau">—</span>
-      </div>
-      <div class="road-wrap">
-        <div class="road-grid" id="beadRoadGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="section-head"><h3>📊 TRUNG TÂM PHÂN TÍCH</h3><span>Dữ liệu cập nhật tự động</span></div>
-  <section class="actions">
-    <button class="action" onclick="openEndpoint('/api/dudoan','Dự đoán tất cả bàn')"><span class="ico">🎯</span><b>Dự đoán tất cả bàn</b><small>Banker / Player và độ tin cậy</small></button>
-    <button class="action" onclick="openEndpoint('/api/thongke','Thống kê đúng / sai')"><span class="ico">📈</span><b>Thống kê đúng / sai</b><small>Tỉ lệ chính xác và chuỗi sai</small></button>
-    <button class="action" onclick="openEndpoint('/tables','Tất cả bàn hiện có')"><span class="ico">🎲</span><b>Tất cả bàn hiện có</b><small>Danh sách bàn và độ dài cầu</small></button>
-    <button class="action" onclick="openEndpoint('/api/session/login?refresh=1','Trạng thái nguồn dữ liệu')"><span class="ico">🔑</span><b>Kiểm tra nguồn API</b><small>Xem trạng thái kết nối nguồn</small></button>
-  </section>
-
-  <div class="section-head"><h3>🔎 TRA CỨU BÀN</h3><span>Nhập mã bàn để xem riêng</span></div>
-  <div class="lookup">
-    <input id="tableId" placeholder="Nhập mã bàn, ví dụ: c07 hoặc 11" autocomplete="off">
-    <button class="primary" onclick="lookup('dudoan')">Dự đoán</button>
-    <button class="primary" onclick="lookup('thongke')">Thống kê</button>
   </div>
 
-  <section class="result" id="result">
-    <div class="result-head"><b id="resultTitle">Kết quả</b><button class="close" onclick="closeResult()">Đóng ✕</button></div>
-    <div class="pills" id="resultPills">
-      <span class="pill">BANKER / PLAYER</span>
-      <span class="pill">BCR ANALYTICS</span>
+  <div class="modal-overlay" id="link-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Đổi Link Game</span>
+        <span class="close-btn" onclick="closeModals()">✕</span>
+      </div>
+      <input type="text" id="new-url-input" class="link-input" placeholder="NHẬP LINK WEB GAME (HTTPS://...)">
+      <button class="btn-save" onclick="saveNewLink()">Xác Nhận Đổi Link</button>
     </div>
-    <div id="resultLinkBox" style="display:none;margin:8px 0 10px;gap:7px;flex-wrap:wrap;align-items:center">
-      <input id="resultLink" readonly style="flex:1;min-width:180px;background:#0d0d11;border:1px solid var(--line);border-radius:9px;padding:8px 11px;color:var(--gold);font:11.5px/1.4 ui-monospace,monospace">
-      <button class="mini-btn" onclick="copyResultLink(this)">Copy link</button>
-      <a id="resultOpen" target="_blank" class="mini-btn" style="text-decoration:none;display:inline-flex;align-items:center">Mở JSON</a>
-    </div>
-    <pre id="resultBody">Đang tải...</pre>
-  </section>
+  </div>
 
-  <footer class="note">BCR INTELLIGENCE · Chỉ mang tính chất tham khảo, không đảm bảo kết quả.</footer>
-</div>
+  <div id="toast"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-let currentTable = '';
+  const BCR_API_URL = "/api/dudoan";
+  const BCR_API_FALLBACKS = [BCR_API_URL];
 
-function fmtUptime(s) {
-  s = Math.floor(s || 0);
-  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
-  return h ? h + 'h ' + m + 'm' : m + 'm ' + (s % 60) + 's';
-}
+  const STORAGE_LINK_KEY = "bcr_floating_game_url";
+  const STORAGE_TABLE_KEY = "bcr_floating_selected_table";
+  const STORAGE_PRED_SNAPSHOT_KEY = "bcr_pred_snapshots_v2";
+  const STORAGE_ZOOM_KEY = "bcr_panel_zoom";
+  const ZOOM_MIN = 0.5, ZOOM_MAX = 1.8, ZOOM_STEP = 0.1;
 
-function setStatus(ok, text) {
-  const el = $('healthText');
-  const box = el.parentElement;
-  const dot = $('dot');
-  el.textContent = text;
-  if (ok) {
-    box.style.borderColor = '#285744';
-    box.style.background = '#10251f';
-    box.style.color = '#80e2b7';
-    if (dot) {
-      dot.style.background = 'var(--green)';
-      dot.style.boxShadow = '0 0 10px var(--green)';
+  let tablesCache = [];
+  let selectedTable = localStorage.getItem(STORAGE_TABLE_KEY) || "";
+  let isResetView = false;
+  let isFetching = false;
+
+  let panelZoom = parseFloat(localStorage.getItem(STORAGE_ZOOM_KEY)) || 1;
+  if (!Number.isFinite(panelZoom)) panelZoom = 1;
+  panelZoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, panelZoom));
+
+  let predSnapshots = {};
+  try {
+    predSnapshots = JSON.parse(localStorage.getItem(STORAGE_PRED_SNAPSHOT_KEY) || "{}") || {};
+  } catch (e) { predSnapshots = {}; }
+
+  function savePredSnapshots() {
+    try { localStorage.setItem(STORAGE_PRED_SNAPSHOT_KEY, JSON.stringify(predSnapshots)); } catch (e) {}
+  }
+
+  function snapKey(table, shoeId, round) {
+    return `${String(table)}:${String(shoeId || "")}:${Number(round)}`;
+  }
+
+  function getSnapshot(table, shoeId, round) {
+    return predSnapshots[snapKey(table, shoeId, round)] || null;
+  }
+
+  function setSnapshot(table, shoeId, round, rec, conf) {
+    if (!rec) return;
+    predSnapshots[snapKey(table, shoeId, round)] = {
+      rec,
+      conf: Number.isFinite(Number(conf)) ? Number(conf) : null,
+      ts: Date.now()
+    };
+    savePredSnapshots();
+  }
+
+  const clusterEl = document.getElementById("bot-cluster");
+  const zoomInBtn = document.getElementById("zoom-in-btn");
+  const zoomOutBtn = document.getElementById("zoom-out-btn");
+  const zoomIndicator = document.getElementById("zoom-indicator");
+  let indicatorTimer = null;
+
+  function applyZoom(showIndicator = true) {
+    clusterEl.style.transform = `scale(${panelZoom})`;
+    zoomInBtn.disabled = panelZoom >= ZOOM_MAX - 0.0001;
+    zoomOutBtn.disabled = panelZoom <= ZOOM_MIN + 0.0001;
+
+    if (showIndicator) {
+      zoomIndicator.textContent = `${Math.round(panelZoom * 100)}%`;
+      zoomIndicator.classList.add("show");
+      clearTimeout(indicatorTimer);
+      indicatorTimer = setTimeout(() => zoomIndicator.classList.remove("show"), 1200);
     }
-  } else {
-    box.style.borderColor = '#7a3b3b';
-    box.style.background = '#2a1515';
-    box.style.color = '#ff8a8a';
-    if (dot) {
-      dot.style.background = 'var(--red)';
-      dot.style.boxShadow = '0 0 10px var(--red)';
-    }
+    localStorage.setItem(STORAGE_ZOOM_KEY, String(panelZoom));
   }
-}
 
-async function getJSON(url) {
-  const r = await fetch(url, { headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' } });
-  let j;
-  try { j = await r.json(); } catch (_) {
-    throw Error('Máy chủ trả về dữ liệu không hợp lệ');
+  function clampClusterPosition() {
+    const rect = clusterEl.getBoundingClientRect();
+    let left = parseFloat(clusterEl.style.left) || rect.left;
+    let top = parseFloat(clusterEl.style.top) || rect.top;
+    left = Math.max(0, Math.min(left, Math.max(0, window.innerWidth - rect.width)));
+    top = Math.max(0, Math.min(top, Math.max(0, window.innerHeight - rect.height)));
+    clusterEl.style.left = left + "px";
+    clusterEl.style.top = top + "px";
   }
-  if (!r.ok || j.success === false) {
-    throw Error(j.error || 'Không thể tải dữ liệu');
-  }
-  return j;
-}
 
-function switchSubTab(tab) {
-  $('btnTabCau').classList.toggle('active', tab === 'cau');
-  $('btnTabHist').classList.toggle('active', tab === 'hist');
-  $('boxCau').classList.toggle('hidden', tab !== 'cau');
-  $('boxHist').classList.toggle('hidden', tab !== 'hist');
-}
-
-function renderBeadRoad(seq) {
-  const grid = $('beadRoadGrid');
-  grid.innerHTML = '';
-  const items = (seq || []).slice(-60);
-  const cells = Math.max(60, Math.ceil(items.length / 6) * 6);
-  for (let i = 0; i < cells; i++) {
-    const c = items[i];
-    const div = document.createElement('div');
-    if (c) { div.className = `r-cell ${c}`; div.textContent = c; }
-    else { div.className = 'r-cell empty'; }
-    grid.appendChild(div);
-  }
-}
-
-function renderTableHistory(d) {
-  const tbl = d.table || '—';
-  $('chipHist').textContent = tbl;
-  $('chipCau').textContent = tbl;
-
-  const beads = $('recentBeads');
-  beads.innerHTML = '';
-  const recent14 = d.recent_14 || [];
-  recent14.forEach((c, idx) => {
-    const s = document.createElement('span');
-    s.className = `bead ${c}` + (idx === recent14.length - 1 ? ' last' : '');
-    s.textContent = c;
-    beads.appendChild(s);
+  zoomInBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    panelZoom = Math.min(ZOOM_MAX, Math.round((panelZoom + ZOOM_STEP) * 100) / 100);
+    applyZoom();
   });
 
-  const np = d.next_prediction;
-  const badge = $('nextBadge');
-  if (np) {
-    const nextLabel = np.code === 'B' ? 'Banker' : 'Player';
-    $('signalText').innerHTML = `Tay kế tiếp · <span>${nextLabel} ${np.conf}%</span> (B ${np.probB}% / P ${np.probP}%)`;
-    badge.className = `side-pill ${np.code}`;
-    badge.innerHTML = `<span class="s-dot">${np.code}</span>${nextLabel} ${np.conf}%`;
-  } else {
-    $('signalText').textContent = 'Chưa đủ dữ liệu dự đoán';
-    badge.textContent = '—';
+  zoomOutBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    panelZoom = Math.max(ZOOM_MIN, Math.round((panelZoom - ZOOM_STEP) * 100) / 100);
+    applyZoom();
+  });
+
+  window.addEventListener("resize", clampClusterPosition);
+
+  const savedUrl = localStorage.getItem(STORAGE_LINK_KEY);
+  if (savedUrl) document.getElementById("game-frame").src = savedUrl;
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.style.opacity = "1";
+    setTimeout(() => { toast.style.opacity = "0"; }, 2000);
   }
 
-  const pct = Math.min(100, Math.max(0, Number(d.accuracy || 0)));
-  const circ = 150.8;
-  $('accRing').style.strokeDashoffset = circ - (pct / 100) * circ;
-  $('accPct').textContent = Math.round(pct) + '%';
-  $('accFrac').textContent = `${d.correct ?? 0}/${d.evaluated_hands ?? 0}`;
-  $('bankerStat').textContent = `${d.banker_hits ?? 0}/${d.banker_total ?? 0}`;
-  $('streakStat').textContent = `${d.max_win_streak ?? 0} ván`;
+  const menuBtn = document.getElementById("menu-btn");
+  const menuDropdown = document.getElementById("menu-dropdown");
 
-  const hands = d.hands || [];
-  if (!hands.length) {
-    $('handsList').innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px">Chưa có cầu cho bàn này. Hãy bấm "Làm mới" để tải lại dữ liệu.</div>';
-  } else {
-    $('handsList').innerHTML = hands.map(h => {
-      const pLbl = h.du_doan_code === 'B' ? 'Banker' : 'Player';
-      const aLbl = h.ket_qua_code === 'B' ? 'Banker' : (h.ket_qua_code === 'P' ? 'Player' : 'Tie');
-      const chk = h.dung === true ? '<span class="chk win">✓</span>'
-                : (h.dung === false ? '<span class="chk lose">✕</span>' : '<span class="chk tie">Hòa</span>');
+  menuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    menuDropdown.classList.toggle("show");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!menuDropdown.contains(e.target) && e.target !== menuBtn) {
+      menuDropdown.classList.remove("show");
+    }
+  });
+
+  function normalizeCode(val) {
+    if (!val) return null;
+    const s = String(val).trim().toUpperCase();
+    if (s === "BANKER" || s === "B" || s.includes("BANKER")) return "B";
+    if (s === "PLAYER" || s === "P" || s.includes("PLAYER")) return "P";
+    if (s === "TIE" || s === "T" || s.includes("HÒA")) return "T";
+    return null;
+  }
+
+  function formatConf(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return "0%";
+    return Number.isInteger(num) ? `${num}%` : `${num.toFixed(2).replace(/\.?0+$/, "")}%`;
+  }
+
+  function predictFromPrefix(prefixChars) {
+    const filtered = prefixChars.filter(c => c === "B" || c === "P");
+    if (!filtered.length) return { rec: "B", conf: 0 };
+    const recent = filtered.slice(-15);
+    const b = recent.filter(c => c === "B").length;
+    const p = recent.filter(c => c === "P").length;
+    const total = b + p;
+    const freqB = total > 0 ? Math.max(0, 0.5 + (0.5 - b / total)) : 0.5;
+    const freqP = total > 0 ? Math.max(0, 0.5 + (0.5 - p / total)) : 0.5;
+
+    const last = filtered[filtered.length - 1];
+    let streakLen = 1;
+    for (let i = filtered.length - 2; i >= 0; i--) {
+      if (filtered[i] === last) streakLen++;
+      else break;
+    }
+    const momentum = streakLen <= 3 ? 0.65 : (streakLen === 4 ? 0.55 : 0.35);
+    const streakB = last === "B" ? momentum : 1 - momentum;
+    const streakP = 1 - streakB;
+
+    const tb = 0.2 * freqB + 0.3 * streakB + 0.25 * 0.5 + 0.25 * 0.5068;
+    const tp = 0.2 * freqP + 0.3 * streakP + 0.25 * 0.5 + 0.25 * 0.4932;
+    const rec = tb >= tp ? "B" : "P";
+    const conf = Number((Math.abs(tb - tp) * 100).toFixed(2));
+    return { rec, conf };
+  }
+
+  function getTableWinRateInfo(item) {
+    const seq = String(item?.result || "").toUpperCase().split("").filter(c => c === "B" || c === "P" || c === "T");
+    if (!seq.length) return { winRate: null, label: "—", emoji: "⏳" };
+
+    let correct = 0, evaluated = 0;
+    for (let i = 0; i < seq.length; i++) {
+      const actual = seq[i];
+      if (actual === "T") continue;
+      const stepPred = i === 0 ? { rec: "B" } : predictFromPrefix(seq.slice(0, i));
+      evaluated++;
+      if (stepPred.rec === actual) correct++;
+    }
+    if (!evaluated) return { winRate: null, label: "—", emoji: "⏳" };
+
+    const rate = Number(((correct / evaluated) * 100).toFixed(1));
+    const emoji = rate >= 60 ? "🔥" : (rate >= 50 ? "✅" : (rate < 40 ? "💀" : "⚠️"));
+    const formattedRate = Number.isInteger(rate) ? `${rate}%` : `${rate.toFixed(1)}%`;
+    return { winRate: rate, label: `${emoji} ${formattedRate}`, emoji };
+  }
+
+  function buildSeriesAnalysis(item) {
+    const table = String(item?.table ?? "");
+    const shoeId = String(item?.shoeId ?? "");
+    const seq = String(item?.result || "").toUpperCase().split("").filter(c => c === "B" || c === "P" || c === "T");
+    if (!seq.length) return { hands: [] };
+
+    const hands = [];
+    for (let i = 0; i < seq.length; i++) {
+      const actual = seq[i];
+      const round = i + 1;
+      const snap = getSnapshot(table, shoeId, round);
+      let rec, conf, source;
+      if (snap && snap.rec) {
+        rec = snap.rec;
+        conf = snap.conf != null ? snap.conf : 0;
+        source = "snap";
+      } else {
+        const stepPred = i === 0 ? { rec: "B", conf: 0 } : predictFromPrefix(seq.slice(0, i));
+        rec = stepPred.rec;
+        conf = stepPred.conf;
+        source = "calc";
+      }
+      const dung = actual === "T" ? null : (rec === actual);
+      hands.push({ van: round, conf, rec, actual, dung, source });
+    }
+
+    const futureRound = seq.length + 1;
+    const futureSnap = getSnapshot(table, shoeId, futureRound);
+    const apiRec = normalizeCode(item?.du_doan);
+    const apiConf = item?.confidence;
+    const fallback = predictFromPrefix(seq);
+
+    let finalRec, finalConf, finalSource;
+    if (futureSnap && futureSnap.rec) {
+      finalRec = futureSnap.rec;
+      finalConf = futureSnap.conf != null ? futureSnap.conf : 0;
+      finalSource = "snap";
+    } else if (apiRec && apiRec !== "T") {
+      finalRec = apiRec;
+      finalConf = Number.isFinite(Number(apiConf)) ? Number(apiConf) : fallback.conf;
+      finalSource = "api";
+    } else {
+      finalRec = fallback.rec;
+      finalConf = fallback.conf;
+      finalSource = "calc";
+    }
+
+    hands.push({ van: futureRound, conf: finalConf, rec: finalRec, actual: null, dung: null, source: finalSource });
+    hands.reverse();
+    return { hands };
+  }
+
+  function renderSeqMini(seqStr) {
+    const box = document.getElementById("seq-mini");
+    const chars = String(seqStr || "").toUpperCase().slice(-14).split("");
+    box.innerHTML = chars.map(c => {
+      const cls = c === "B" ? "bead-B" : (c === "P" ? "bead-P" : "bead-T");
+      return `<span class="bead ${cls}">${c}</span>`;
+    }).join("");
+  }
+
+  function renderPanel(item) {
+    if (!item) return;
+    const seqStr = String(item.result || "").toUpperCase();
+    const len = Number.isFinite(Number(item.history_length)) && Number(item.history_length) > 0
+      ? Number(item.history_length)
+      : seqStr.length;
+    const parsedRound = parseInt(item.round, 10);
+    const vanNum = Number.isFinite(parsedRound) && parsedRound > 0 ? parsedRound : (len + 1);
+
+    document.getElementById("van-val").textContent = `#${vanNum}`;
+
+    const probEl = document.getElementById("prob-val");
+    const probB = Number(item.probB);
+    const probP = Number(item.probP);
+    if (Number.isFinite(probB) && Number.isFinite(probP)) {
+      probEl.textContent = `B ${formatConf(probB)} / P ${formatConf(probP)}`;
+    } else {
+      probEl.textContent = formatConf(item.confidence);
+    }
+
+    const el = document.getElementById("dudoan-val");
+    const code = normalizeCode(item.du_doan);
+    const conf = Number(item.confidence);
+
+    if (code === "B") {
+      el.textContent = "BANKER";
+      el.className = "info-value res-banker";
+    } else if (code === "P") {
+      el.textContent = "PLAYER";
+      el.className = "info-value res-player";
+    } else {
+      el.textContent = "ĐANG PHÂN TÍCH...";
+      el.className = "info-value res-wait";
+    }
+
+    if (code === "B" || code === "P") {
+      setSnapshot(item.table, item.shoeId, vanNum, code, Number.isFinite(conf) ? conf : null);
+    }
+
+    renderSeqMini(seqStr);
+  }
+
+  function renderHistoryModal() {
+    const item = tablesCache.find(t => String(t.table) === String(selectedTable)) || tablesCache[0];
+    document.getElementById("chip-table").textContent = item ? String(item.table) : (selectedTable || "—");
+
+    if (isResetView || !item) {
+      document.getElementById("history-list").innerHTML =
+        `<div style="text-align:center; color:#000; font-size:13px; font-weight:800; padding:14px 0;">Chưa có dữ liệu lịch sử</div>`;
+      return;
+    }
+
+    const stats = buildSeriesAnalysis(item);
+    const listEl = document.getElementById("history-list");
+    if (!stats.hands.length) {
+      listEl.innerHTML = `<div style="text-align:center; color:#000; font-size:13px; font-weight:800; padding:14px 0;">Bàn này chưa đủ dữ liệu đối chiếu</div>`;
+      return;
+    }
+
+    listEl.innerHTML = stats.hands.map(h => {
+      const pLbl = h.rec === "B" ? "Banker" : "Player";
+      let actualPill = `<span class="side-pill WAIT"><span class="s-dot">?</span>CHỜ VÁN</span>`;
+      if (h.actual) {
+        const aLbl = h.actual === "B" ? "Banker" : (h.actual === "P" ? "Player" : "Tie");
+        actualPill = `<span class="side-pill ${h.actual}"><span class="s-dot">${h.actual}</span>${aLbl}</span>`;
+      }
+
+      let chk = '<span class="chk wait">⏳</span>';
+      if (h.actual) {
+        chk = h.dung === true
+          ? '<span class="chk win">✓</span>'
+          : (h.dung === false ? '<span class="chk lose">✕</span>' : '<span class="chk tie">HÒA</span>');
+      }
+
+      const srcBadge = h.source === "snap"
+        ? '<span style="font-size:9px;color:#0A84FF;font-weight:900;margin-left:4px;">●</span>'
+        : '';
+
       return `
         <div class="t-row">
-          <div><div class="van-t">Ván ${h.van}</div><div class="van-s">Tin cậy ${h.conf}%</div></div>
-          <div class="p-cell"><span class="side-pill ${h.du_doan_code}"><span class="s-dot">${h.du_doan_code}</span>${pLbl}</span></div>
-          <div class="p-cell"><span class="side-pill ${h.ket_qua_code}"><span class="s-dot">${h.ket_qua_code}</span>${aLbl}</span></div>
+          <div>
+            <div class="van-t">Ván ${h.van}${srcBadge}</div>
+            <div class="van-s">Tin cậy ${formatConf(h.conf)}</div>
+          </div>
+          <div class="p-cell"><span class="side-pill ${h.rec}"><span class="s-dot">${h.rec}</span>${pLbl}</span></div>
+          <div class="p-cell">${actualPill}</div>
           <div class="c-cell">${chk}</div>
         </div>
       `;
-    }).join('');
+    }).join("");
   }
 
-  renderBeadRoad(d.full_seq || recent14);
-}
+  function renderTableModal() {
+    const container = document.getElementById("table-list-container");
+    if (!tablesCache.length) {
+      container.innerHTML = `<div style="text-align:center; color:#FFF; padding:20px;">Không có dữ liệu bàn</div>`;
+      return;
+    }
 
-async function loadTableHistory(tableId) {
-  if (!tableId) return;
-  try {
-    const res = await getJSON('/api/history?table=' + encodeURIComponent(tableId));
-    renderTableHistory(res);
-  } catch (e) {
-    $('handsList').innerHTML = `<div style="padding:18px;text-align:center;color:#ff8a8a;font-size:12.5px">${e.message}</div>`;
-  }
-}
+    container.innerHTML = tablesCache.map(t => {
+      const winInfo = getTableWinRateInfo(t);
+      const isActive = String(t.table) === String(selectedTable);
+      return `
+        <div class="table-item ${isActive ? 'active' : ''}" data-table="${encodeURIComponent(String(t.table))}">
+          <div class="table-item-left">
+            <span>BÀN ${t.table} (${winInfo.label})</span>
+          </div>
+          <div class="radio-circle"></div>
+        </div>
+      `;
+    }).join("");
 
-async function onSelectTable(val) {
-  currentTable = val;
-  await loadTableHistory(val);
-}
-
-async function refreshAll(manual = false) {
-  let health = null;
-  const q = manual ? '?force=1' : '';
-  try {
-    health = await getJSON('/health' + q);
-    $('uptime').textContent = fmtUptime(health.uptime);
-    $('cache').textContent = health.cache_age == null ? '—' : health.cache_age + 's';
-  } catch (e) {
-    $('uptime').textContent = '—';
-    $('cache').textContent = '—';
-    setStatus(false, 'Đang gián đoạn');
-    return;
+    container.querySelectorAll(".table-item").forEach(el => {
+      el.addEventListener("click", () => {
+        const tableId = decodeURIComponent(el.getAttribute("data-table") || "");
+        selectTable(tableId);
+      });
+    });
   }
 
-  try {
-    const dd = await getJSON('/api/dudoan' + q);
-    const list = dd.data || [];
-    $('tables').textContent = dd.count ?? list.length ?? 0;
-    setStatus(true, dd.source === 'stale' ? 'Dữ liệu cache cũ' : 'Hệ thống hoạt động');
+  function openTableModal() {
+    renderTableModal();
+    document.getElementById("table-modal").classList.add("active");
+  }
 
-    if (list.length) {
-      if (!currentTable || !list.some(x => String(x.table) === String(currentTable))) {
-        currentTable = String(list[0].table);
+  function selectTable(tableId) {
+    onTableChange(tableId);
+    closeModals();
+  }
+
+  function onTableChange(val) {
+    selectedTable = String(val);
+    isResetView = false;
+    localStorage.setItem(STORAGE_TABLE_KEY, selectedTable);
+
+    const item = tablesCache.find(t => String(t.table) === selectedTable);
+    if (item) {
+      const winInfo = getTableWinRateInfo(item);
+      document.getElementById("current-table-btn").innerHTML = `BÀN ${item.table} (${winInfo.label})`;
+      renderPanel(item);
+    }
+
+    if (document.getElementById("history-modal").classList.contains("active")) renderHistoryModal();
+  }
+
+  function updateTableOptions(list) {
+    const btn = document.getElementById("current-table-btn");
+    if (!list.length) {
+      btn.innerHTML = `KHÔNG CÓ BÀN`;
+      return;
+    }
+    if (!selectedTable || !list.some(t => String(t.table) === String(selectedTable))) {
+      selectedTable = String(list[0].table);
+      localStorage.setItem(STORAGE_TABLE_KEY, selectedTable);
+    }
+
+    const currentItem = list.find(t => String(t.table) === String(selectedTable)) || list[0];
+    const winInfo = getTableWinRateInfo(currentItem);
+    btn.innerHTML = `BÀN ${currentItem.table} (${winInfo.label})`;
+
+    if (document.getElementById("table-modal").classList.contains("active")) renderTableModal();
+  }
+
+  function openHistory() {
+    menuDropdown.classList.remove("show");
+    renderHistoryModal();
+    document.getElementById("history-modal").classList.add("active");
+  }
+
+  function resetHistory() {
+    menuDropdown.classList.remove("show");
+    isResetView = true;
+    predSnapshots = {};
+    savePredSnapshots();
+    renderHistoryModal();
+    showToast("Đã xóa lịch sử & snapshot!");
+  }
+
+  function openChangeLink() {
+    menuDropdown.classList.remove("show");
+    const currentSrc = document.getElementById("game-frame").src;
+    document.getElementById("new-url-input").value = currentSrc === "about:blank" ? "" : currentSrc;
+    document.getElementById("link-modal").classList.add("active");
+  }
+
+  function saveNewLink() {
+    let url = document.getElementById("new-url-input").value.trim();
+    if (!url) { showToast("VUI LÒNG NHẬP ĐƯỜNG DẪN!"); return; }
+    if (!url.startsWith("http://") && !url.startsWith("https://")) url = "https://" + url;
+    document.getElementById("game-frame").src = url;
+    localStorage.setItem(STORAGE_LINK_KEY, url);
+    closeModals();
+    showToast("ĐÃ CẬP NHẬT LINK MỚI!");
+  }
+
+  function closeModals() {
+    document.querySelectorAll(".modal-overlay, .table-modal-overlay").forEach(m => m.classList.remove("active"));
+  }
+
+  let isDragging = false, offsetX = 0, offsetY = 0;
+
+  function startDrag(e) {
+    if (e.target.tagName === "BUTTON" || e.target.closest(".table-modal-overlay, .zoom-controls")) return;
+    isDragging = true;
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const rect = clusterEl.getBoundingClientRect();
+    offsetX = clientX - rect.left;
+    offsetY = clientY - rect.top;
+  }
+
+  function onDrag(e) {
+    if (!isDragging) return;
+    if (e.cancelable) e.preventDefault();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    const rect = clusterEl.getBoundingClientRect();
+    const newLeft = Math.max(0, Math.min(clientX - offsetX, Math.max(0, window.innerWidth - rect.width)));
+    const newTop = Math.max(0, Math.min(clientY - offsetY, Math.max(0, window.innerHeight - rect.height)));
+    clusterEl.style.left = newLeft + "px";
+    clusterEl.style.top = newTop + "px";
+  }
+
+  function stopDrag() { isDragging = false; }
+
+  clusterEl.addEventListener("mousedown", startDrag);
+  document.addEventListener("mousemove", onDrag);
+  document.addEventListener("mouseup", stopDrag);
+  clusterEl.addEventListener("touchstart", startDrag, { passive: false });
+  document.addEventListener("touchmove", onDrag, { passive: false });
+  document.addEventListener("touchend", stopDrag);
+
+  async function fetchJsonWithFallback(urls) {
+    let lastErr = null;
+    for (const url of urls) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        const res = await fetch(url, { cache: "no-store", signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        const json = JSON.parse(text);
+        if (json && typeof json.contents === "string") {
+          return JSON.parse(json.contents);
+        }
+        return json;
+      } catch (err) {
+        lastErr = err;
+        console.warn("Fetch failed:", url, err);
       }
-      const sel = $('tableSelect');
-      sel.innerHTML = list.map(t => {
-        const lbl = t.du_doan === 'BANKER' ? `Banker ${t.confidence ?? 0}%` : (t.du_doan ? `Player ${t.confidence ?? 0}%` : 'Chờ cầu');
-        const len = (t.result || '').length;
-        return `<option value="${t.table}">Bàn ${t.table} • ${lbl} (${len} ván)</option>`;
-      }).join('');
-      sel.value = currentTable;
-
-      await loadTableHistory(currentTable);
-    } else {
-      $('tableSelect').innerHTML = '<option value="">Chưa có bàn nào</option>';
-      renderTableHistory({ table: '—', recent_14: [], hands: [] });
     }
-  } catch (e) {
-    $('tables').textContent = health.cached_tables ?? '—';
-    setStatus(false, 'Upstream lỗi');
+    throw lastErr || new Error("Fetch failed");
   }
-}
 
-function showResult(title, data, apiUrl) {
-  $('resultTitle').textContent = title;
-  $('resultBody').textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
-  const linkBox = $('resultLinkBox');
-  if (apiUrl) {
-    const fullUrl = location.origin + apiUrl;
-    $('resultLink').value = fullUrl;
-    $('resultOpen').href = fullUrl;
-    linkBox.style.display = 'flex';
-  } else {
-    linkBox.style.display = 'none';
-  }
-  $('result').classList.add('show');
-  $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
+  async function fetchPrediction() {
+    if (isFetching) return;
+    isFetching = true;
+    try {
+      const payload = await fetchJsonWithFallback(BCR_API_FALLBACKS);
+      const list = Array.isArray(payload?.data) ? payload.data : (Array.isArray(payload) ? payload : []);
+      tablesCache = list;
+      updateTableOptions(list);
 
-function closeResult() {
-  $('result').classList.remove('show');
-}
+      const currentItem = list.find(t => String(t.table) === String(selectedTable)) || list[0];
+      if (!currentItem) {
+        document.getElementById("dudoan-val").textContent = "CHƯA CÓ DỮ LIỆU";
+        document.getElementById("dudoan-val").className = "info-value res-wait";
+        return;
+      }
 
-function copyResultLink(btn) {
-  const input = $('resultLink');
-  input.select();
-  input.setSelectionRange(0, 99999);
-  navigator.clipboard.writeText(input.value).then(() => {
-    const old = btn.textContent;
-    btn.textContent = 'Đã copy!';
-    setTimeout(() => btn.textContent = old, 1500);
-  }).catch(() => {
-    document.execCommand('copy');
-  });
-}
-
-async function openEndpoint(url, title) {
-  showResult(title, { status: 'loading' }, url);
-  try {
-    const data = await getJSON(url);
-    showResult(title, data, url);
-  } catch (e) {
-    showResult(title, { success: false, error: e.message }, url);
-  }
-}
-
-async function lookup(kind) {
-  const id = $('tableId').value.trim();
-  if (!id) {
-    $('tableId').focus();
-    return;
-  }
-  currentTable = id;
-  const sel = $('tableSelect');
-  for (const opt of sel.options) {
-    if (opt.value.toUpperCase() === id.toUpperCase()) {
-      sel.value = opt.value;
-      currentTable = opt.value;
-      break;
+      renderPanel(currentItem);
+      if (document.getElementById("history-modal").classList.contains("active")) renderHistoryModal();
+    } catch (err) {
+      const el = document.getElementById("dudoan-val");
+      el.textContent = err && err.name === "AbortError" ? "TIMEOUT" : "LỖI API / CORS";
+      el.className = "info-value res-wait";
+    } finally {
+      isFetching = false;
     }
   }
-  loadTableHistory(currentTable);
 
-  const path = kind === 'dudoan' ? '/api/dudoan?table=' : '/api/thongke?table=';
-  const fullPath = path + encodeURIComponent(id);
-  await openEndpoint(fullPath, (kind === 'dudoan' ? 'Dự đoán bàn ' : 'Thống kê bàn ') + id);
-}
-
-$('tableId').addEventListener('keydown', e => {
-  if (e.key === 'Enter') lookup('dudoan');
-});
-
-refreshAll();
-setInterval(() => refreshAll(false), 15000);
+  applyZoom(false);
+  fetchPrediction();
+  setInterval(fetchPrediction, 3000);
 </script>
 </body>
-</html>
-"""
+</html>"""
 
 
 @app.route("/", methods=["GET"])
